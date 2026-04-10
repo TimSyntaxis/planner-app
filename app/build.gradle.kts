@@ -41,6 +41,16 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { test ->
+                test.systemProperty("file.encoding", "UTF-8")
+                test.jvmArgs("-Dfile.encoding=UTF-8")
+            }
+        }
+    }
 }
 
 dependencies {
